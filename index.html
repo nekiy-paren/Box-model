@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доброго времени суток так сказать</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      padding: 40px 0;
+    }
+
+    /* ===== ЗАДАНИЕ 1: Карточка с border-box ===== */
+    .card {
+      width: 300px;
+      padding: 20px;
+      border: 5px solid #3182ce;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+    /* С box-sizing: border-box итоговая ширина остаётся 300px,
+       padding и border входят внутрь. Без него было бы 300+40+10 = 350px. */
+
+    /* ===== ЗАДАНИЕ 2: Контейнер ===== */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== ЗАДАНИЕ 3: Margin Collapse ===== */
+    /* Схлопывание: вертикальные margin двух соседних блоков
+       не суммируются, а берётся больший. */
+    .collapse-demo .block-a {
+      background: #fed7d7;
+      margin-bottom: 40px;
+      padding: 16px;
+    }
+    .collapse-demo .block-b {
+      background: #c6f6d5;
+      margin-top: 20px;
+      padding: 16px;
+    }
+    /* Итоговый зазор между блоками = 40px (больший), а не 60px. */
+
+    /* Решение 1: использовать padding вместо margin */
+    .fix-padding .block-a {
+      background: #fed7d7;
+      padding: 16px;
+      margin-bottom: 0;
+    }
+    .fix-padding .block-b {
+      background: #c6f6d5;
+      padding: 16px;
+      margin-top: 0;
+    }
+
+    /* Решение 2: Flexbox/Grid — во флекс-контейнере margin не схлопываются */
+    .fix-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .fix-flex .block {
+      background: #bee3f8;
+      padding: 16px;
+    }
+
+    /* Решение 3: overflow: hidden на родителе (создаёт BFC) */
+    .fix-bfc {
+      overflow: hidden;
+      background: #faf5ff;
+      padding: 16px;
+    }
+    .fix-bfc .block {
+      background: #e9d8fd;
+      padding: 16px;
+      margin: 20px 0;
+    }
+
+    h2 {
+      margin: 32px 0 16px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Задание 1 -->
+    <h2>Задание 1 — border-box</h2>
+    <div class="card">
+      <p>Ширина карточки — ровно 300px, включая padding и border благодаря box-sizing: border-box.</p>
+    </div>
+
+    <!-- Задание 2 -->
+    <h2>Задание 2 — контейнер</h2>
+    <div class="box">
+      <p>Этот блок находится внутри .container с max-width: 800px и margin: 0 auto — поэтому он центрирован по горизонтали.</p>
+    </div>
+
+    <!-- Задание 3 -->
+    <h2>Задание 3 — Margin Collapse</h2>
+
+    <p><strong>Демонстрация схлопывания (40px + 20px → 40px):</strong></p>
+    <div class="collapse-demo" style="margin-bottom: 24px;">
+      <div class="block-a">Блок A (margin-bottom: 40px)</div>
+      <div class="block-b">Блок B (margin-top: 20px)</div>
+    </div>
+
+    <p><strong>Решение 1 — padding вместо margin:</strong></p>
+    <div class="fix-padding" style="margin-bottom: 24px;">
+      <div class="block-a">Блок A (padding, без margin)</div>
+      <div class="block-b">Блок B (padding, без margin)</div>
+    </div>
+
+    <p><strong>Решение 2 — Flexbox + gap:</strong></p>
+    <div class="fix-flex" style="margin-bottom: 24px;">
+      <div class="block">Блок 1</div>
+      <div class="block">Блок 2</div>
+    </div>
+
+    <p><strong>Решение 3 — overflow: hidden (BFC):</strong></p>
+    <div class="fix-bfc">
+      <div class="block">Блок 1</div>
+      <div class="block">Блок 2</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
